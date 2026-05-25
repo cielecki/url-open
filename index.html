@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Opening…</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         max-width: 32rem; margin: 4rem auto; padding: 0 1rem; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace;
+         background: color-mix(in oklab, currentColor 10%, transparent);
+         padding: 1px 4px; border-radius: 3px; }
+  .muted { opacity: .6; }
+</style>
+</head>
+<body>
+<h1>Opening…</h1>
+<p>If nothing happens automatically, click <a id="manual" href="#">here</a>.</p>
+<p class="muted">Target: <code id="target">computing…</code></p>
+<noscript>
+  <p><strong>JavaScript is disabled.</strong> Copy the URL after the <code>?</code> manually
+  or use a browser with JS enabled.</p>
+</noscript>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var scheme = (p.get('s') || '').toLowerCase();
+  var value = p.get('v') || '';
+  var target = '';
+  switch (scheme) {
+    case 'im':       target = 'imessage://' + value; break;
+    case 'sms':      target = 'sms:' + value; break;
+    case 'tel':      target = 'tel:' + value; break;
+    case 'facetime': target = 'facetime://' + value; break;
+    case 'wa':       target = 'https://wa.me/' + value.replace(/^\+/, ''); break;
+    case 'vscode':   target = 'vscode://file/' + value; break;
+    case 'url':      target = value; break;        // catch-all, fully decoded
+    default:         target = '';
+  }
+  var $target = document.getElementById('target');
+  var $manual = document.getElementById('manual');
+  if (!target) {
+    $target.textContent = '(unknown scheme — pass ?s=im&v=+48… etc.)';
+    $manual.removeAttribute('href');
+    return;
+  }
+  $target.textContent = target;
+  $manual.href = target;
+  // Replace, not assign — avoids polluting history.
+  location.replace(target);
+})();
+</script>
+</body>
+</html>
