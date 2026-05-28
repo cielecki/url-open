@@ -24,6 +24,7 @@ then hands that scheme to the OS, which routes it to the registered native app.
 | `facetime` | `facetime://<v>` | `?s=facetime&v=%2B48605619620` |
 | `wa` | `https://wa.me/<v>` (strips leading `+`) | `?s=wa&v=%2B48605619620` |
 | `vscode` | `vscode://file/<v>` | `?s=vscode&v=%2FUsers%2Fme%2Ffoo.ts` |
+| `resume` | `claude://resume?session=<v>` | `?s=resume&v=904e8963-2f2c-4c14-a439-786f2e66d161` |
 | `url` | `<v>` verbatim (catch-all) | `?s=url&v=imessage%3A%2F%2F%2B48…` |
 
 `v` MUST be URL-encoded (`encodeURIComponent`). For phone numbers, the `+` becomes `%2B`.

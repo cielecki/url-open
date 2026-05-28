@@ -36,6 +36,7 @@
     case 'facetime': target = 'facetime://' + value; break;
     case 'wa':       target = 'https://wa.me/' + value.replace(/^\+/, ''); break;
     case 'vscode':   target = 'vscode://file/' + value; break;
+    case 'resume':   target = 'claude://resume?session=' + value; break;
     case 'url':      target = value; break;        // catch-all, fully decoded
     default:         target = '';
   }
